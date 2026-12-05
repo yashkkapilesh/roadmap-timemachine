@@ -1,0 +1,26 @@
+Key,Title,Status,Priority,Target date,Team,Owner,Updated
+RM-128,SOC 2 evidence automation,Planned,Urgent,2026-12-12,Platform,Ana,2026-11-26
+RM-110,AI task summaries,In progress,Urgent,2026-12-20,Growth,Dana,2026-11-26
+RM-101,SSO with SAML for enterprise,In progress,Urgent,2027-01-31,Platform,Priya,2026-11-26
+RM-121,Admin analytics dashboard,Planned,Urgent,2027-01-31,Platform,Ana,2026-11-19
+RM-125,Permissions overhaul,Planned,Urgent,2027-02-28,Platform,Priya,2026-11-12
+RM-113,Guest access,Planned,High,2027-01-15,Platform,Priya,2026-11-12
+RM-104,Audit log export,Planned,High,2027-02-28,Platform,Priya,2026-11-12
+RM-117,EU data residency,Planned,High,2027-03-31,Platform,Priya,2026-10-29
+RM-106,iOS home-screen widgets,In progress,Medium,2026-12-03,Mobile,Lee,2026-11-19
+RM-119,Bulk edit,In progress,Medium,2026-12-12,Core,Marco,2026-11-26
+RM-127,Android home-screen widgets,Planned,Medium,2027-01-31,Mobile,Lee,2026-10-29
+RM-107,Gantt timeline view,Planned,Medium,2027-03-31,Core,Marco,2026-08-15
+RM-109,Public API v2,Planned,Medium,2027-03-31,Platform,Priya,2026-10-29
+RM-116,Dark mode,Planned,Low,2026-12-31,Design,Kim,2026-08-15
+RM-124,Zapier app,Planned,Low,2027-01-31,Integrations,Sam,2026-08-16
+RM-120,Jira importer,Planned,Low,2027-02-15,Integrations,Sam,2026-11-05
+RM-129,Time tracking,Planned,Low,2027-02-28,Core,Marco,2026-09-10
+RM-108,Offline mode,Planned,Low,2027-06-30,Mobile,Lee,2026-08-14
+RM-102,Smart Reminders,Shipped,Urgent,2026-10-08,Growth,Dana,2026-10-08
+RM-112,Usage-based billing,Shipped,Urgent,2026-11-24,Monetisation,Ana,2026-11-26
+RM-118,Onboarding checklist,Shipped,High,2026-09-25,Growth,Dana,2026-09-24
+RM-103,Recurring tasks v2,Shipped,High,2026-09-30,Core,Marco,2026-10-01
+RM-114,Google Calendar sync,Shipped,High,2026-10-10,Integrations,Sam,2026-09-17
+RM-123,Comment threads v2,Shipped,High,2026-10-29,Core,Marco,2026-10-29
+RM-126,In-app NPS survey,Shipped,Low,2026-11-05,Growth,Dana,2026-11-05

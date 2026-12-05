@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/yashkkapilesh/roadmap-timemachine/security/advisories/new
+    about: Please report security issues privately, not as public issues.
+  - name: Questions and ideas
+    url: https://github.com/yashkkapilesh/roadmap-timemachine/discussions
+    about: Ask how to use roadmap-timemachine or share how your team reads its churn report.

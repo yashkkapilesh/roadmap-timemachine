@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "roadmap-timemachine"
+version = "0.1.0"
+description = "Churn analytics for roadmaps: snapshot a roadmap into git, then see what was added, removed, re-prioritised and slipped, which items are zombies and how often each quarter thrashed."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "yashkkapilesh" }]
+keywords = ["roadmap", "product-management", "churn", "product-ops", "marey-chart", "cli", "github-action"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Office/Business",
+  "Topic :: Office/Business :: Scheduling",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.urls]
+Homepage = "https://github.com/yashkkapilesh/roadmap-timemachine"
+Issues = "https://github.com/yashkkapilesh/roadmap-timemachine/issues"
+Changelog = "https://github.com/yashkkapilesh/roadmap-timemachine/blob/main/CHANGELOG.md"
+
+[project.scripts]
+roadmap-timemachine = "roadmap_timemachine.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/roadmap_timemachine"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["S101", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+"src/roadmap_timemachine/report/card.py" = ["E501"]
+"src/roadmap_timemachine/report/html.py" = ["E501"]
+"src/roadmap_timemachine/report/marey.py" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["roadmap_timemachine"]
+known-local-folder = ["helpers"]

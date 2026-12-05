@@ -1,0 +1,5 @@
+{"data": {"projects": {"nodes": [
+  {"id": "a3", "slugId": "billing", "name": "Usage-based billing", "state": "completed",
+   "priority": 2, "targetDate": "2026-11-24", "updatedAt": "2026-11-26T10:00:00.000Z",
+   "sortOrder": 3, "lead": {"name": "Ana"}, "teams": {"nodes": [{"key": "PLAT", "name": "Platform"}]}}
+ ], "pageInfo": {"hasNextPage": false, "endCursor": null}}}}

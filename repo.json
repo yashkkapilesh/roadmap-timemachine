@@ -1,0 +1,6 @@
+{
+  "name": "roadmap-timemachine",
+  "description": "Churn analytics for roadmaps. Snapshot your roadmap export into git every week, then see what was added, removed, re-prioritised and slipped, which items are zombies, and how often each quarter thrashed ('Our Q4 roadmap changed 35 times'), drawn as a Marey chart. Local Python CLI, GitHub Action cron, static timeline site.",
+  "topics": ["product-management", "roadmap", "product-ops", "churn", "roadmapping", "marey-chart", "data-visualization", "github-action", "agent-skills", "cli", "python", "local-first"],
+  "homepage": ""
+}

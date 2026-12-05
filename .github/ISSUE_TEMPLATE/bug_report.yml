@@ -1,0 +1,33 @@
+name: Bug report
+description: A change is miscounted, an export does not load, or a report renders wrong
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for helping! Please do not paste a confidential roadmap. Two tiny made-up snapshot files that reproduce the issue are perfect."
+  - type: input
+    id: version
+    attributes:
+      label: roadmap-timemachine version
+      placeholder: "roadmap-timemachine --version"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal snapshots and command
+      description: The rows (CSV or JSON) of two snapshots and the exact command.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+      description: "e.g. expected 1 slip of +14d, got a re-prioritisation."
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS, Python version and the tool that produced the export

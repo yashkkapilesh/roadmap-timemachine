@@ -1,0 +1,27 @@
+Key,Title,Status,Priority,Target date,Team,Owner,Updated
+RM-102,Smart Reminders,In progress,Urgent,2026-10-01,Growth,Dana,2026-09-03
+RM-101,SSO with SAML for enterprise,In progress,Urgent,2026-10-15,Platform,Priya,2026-09-03
+RM-112,Usage-based billing,In progress,Urgent,2026-11-10,Monetisation,Ana,2026-09-17
+RM-118,Onboarding checklist,In progress,High,2026-09-25,Growth,Dana,2026-09-03
+RM-103,Recurring tasks v2,In progress,High,2026-09-30,Core,Marco,2026-09-03
+RM-123,Comment threads v2,In progress,High,2026-10-25,Core,Marco,2026-09-17
+RM-111,Workload heatmap,Planned,High,2026-11-01,Core,Marco,2026-08-20
+RM-104,Audit log export,Planned,High,2026-11-15,Platform,Priya,2026-08-18
+RM-121,Admin analytics dashboard,Planned,High,2026-11-30,Platform,Ana,2026-08-19
+RM-125,Permissions overhaul,Planned,High,2027-01-15,Platform,Priya,2026-08-15
+RM-117,EU data residency,Planned,High,2027-02-28,Platform,Priya,2026-09-17
+RM-130,PDF export for reports,In progress,Medium,2026-10-30,Core,Marco,2026-09-03
+RM-105,Slack two-way sync,Planned,Medium,2026-10-31,Integrations,Sam,2026-09-17
+RM-119,Bulk edit,Planned,Medium,2026-11-10,Core,Marco,2026-08-21
+RM-115,Template gallery,Planned,Medium,2026-11-20,Growth,Dana,2026-08-16
+RM-106,iOS home-screen widgets,Planned,Medium,2026-11-30,Mobile,Lee,2026-08-16
+RM-120,Jira importer,Planned,Medium,2026-12-10,Integrations,Sam,2026-08-20
+RM-109,Public API v2,Planned,Medium,2026-12-15,Platform,Priya,2026-08-22
+RM-113,Guest access,Planned,Medium,2026-12-31,Platform,Priya,2026-08-18
+RM-107,Gantt timeline view,Planned,Medium,2027-03-31,Core,Marco,2026-08-15
+RM-126,In-app NPS survey,Planned,Low,2026-11-05,Growth,Dana,2026-08-14
+RM-116,Dark mode,Planned,Low,2026-12-31,Design,Kim,2026-08-15
+RM-124,Zapier app,Planned,Low,2027-01-31,Integrations,Sam,2026-08-16
+RM-129,Time tracking,Planned,Low,2027-02-28,Core,Marco,2026-09-10
+RM-108,Offline mode,Planned,Low,2027-06-30,Mobile,Lee,2026-08-14
+RM-114,Google Calendar sync,Shipped,High,2026-10-10,Integrations,Sam,2026-09-17

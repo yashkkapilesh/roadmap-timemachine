@@ -1,0 +1,41 @@
+roadmap-timemachine  Taskline roadmap  snapshots
+
+Our Q4 roadmap changed 35 times
+Across 14 snapshots from 3 Sep to 3 Dec 2026, 5 items were added, 5 removed, 16
+slipped by a median of 35 days and 10 priority changes landed.
+
+  Plan changes               45      Median slip         35 days
+  Added / removed         5 / 5      Zombie items              5
+  Slipped / pulled in    24 / 1      First plan held         60%
+  Re-prioritised             10      Stability               85%
+  Items slipped        16 of 30
+
+Departure board, worst delays
+
+  Item     Title                          Planned     Now   Slip  Status
+  RM-101   SSO with SAML for enterprise    15 Oct  31 Jan  +108d  Delayed
+  RM-109   Public API v2                   15 Dec  31 Mar  +106d  Delayed
+  RM-104   Audit log export                15 Nov  28 Feb  +105d  Delayed
+  RM-120   Jira importer                   10 Dec  15 Feb   +67d  Delayed
+  RM-121   Admin analytics dashboard       30 Nov  31 Jan   +62d  Delayed
+  RM-115   Template gallery                20 Nov  15 Jan   +56d  Cancelled
+  RM-125   Permissions overhaul            15 Jan  28 Feb   +44d  Delayed
+  RM-110   AI task summaries               15 Nov  20 Dec   +35d  Delayed
+  RM-112   Usage-based billing             20 Oct  24 Nov   +35d  Shipped late
+  RM-119   Bulk edit                       10 Nov  12 Dec   +32d  Delayed
+
+Quarter thrash
+
+  Quarter    Changes  Snapshots  Changes per snapshot
+  Q4              35      10/13  ·▃▃█▅█▆·█▅▂█·
+  Q1 2027         17      10/13  ▂▂·▂▃·▂▅▃▅▃▂·
+
+Zombies (untouched 45+ days)
+
+  RM-108   Offline mode                                111 days idle
+  RM-107   Gantt timeline view                         110 days idle
+  RM-116   Dark mode                                   110 days idle
+  RM-124   Zapier app                                  109 days idle
+  RM-129   Time tracking                                84 days idle
+
+Add --out-dir site for the HTML timeline, share card, badge and JSON.

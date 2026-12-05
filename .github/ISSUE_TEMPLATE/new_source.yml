@@ -1,0 +1,28 @@
+name: New export source or column alias
+description: Teach roadmap-timemachine to read another roadmap tool's export (Jira, Productboard, Aha!, Notion, Asana...)
+labels: ["source"]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool and export type
+      placeholder: "Productboard features CSV"
+    validations:
+      required: true
+  - type: textarea
+    id: header
+    attributes:
+      label: Header row and two made-up rows
+      description: Column names exactly as exported, with fake values.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: mapping
+    attributes:
+      label: Which column means what
+      description: "id, title, status, priority, target date, quarter, team, owner, updated, rank"
+  - type: textarea
+    id: statuses
+    attributes:
+      label: Status and priority values the tool uses

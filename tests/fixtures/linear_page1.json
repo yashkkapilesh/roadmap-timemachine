@@ -1,0 +1,8 @@
+{"data": {"projects": {"nodes": [
+  {"id": "a1", "slugId": "sso-saml", "name": "SSO with SAML", "state": "started", "priority": 1,
+   "targetDate": "2026-11-20", "updatedAt": "2026-11-02T10:00:00.000Z", "sortOrder": 10.5,
+   "lead": {"name": "Priya"}, "teams": {"nodes": [{"key": "PLAT", "name": "Platform"}]}},
+  {"id": "a2", "slugId": "dark-mode", "name": "Dark mode", "state": "planned", "priority": 0,
+   "targetDate": null, "updatedAt": "2026-08-15T10:00:00.000Z", "sortOrder": 99,
+   "lead": null, "teams": {"nodes": [{"key": "DES", "name": "Design"}]}}
+ ], "pageInfo": {"hasNextPage": true, "endCursor": "c1"}}}}

@@ -1,0 +1,120 @@
+name: "roadmap-timemachine: roadmap churn"
+description: "Snapshot a roadmap export into a git-tracked folder and report churn: added, removed, re-prioritised, slipped, zombie items and quarter thrash."
+author: "yashkkapilesh"
+branding:
+  icon: "clock"
+  color: "orange"
+
+inputs:
+  mode:
+    description: "'snapshot+report' (default), 'snapshot' or 'report'."
+    required: false
+    default: "snapshot+report"
+  export:
+    description: "Roadmap export to snapshot (.csv, .tsv or .json). Ignored when source is 'linear'."
+    required: false
+    default: ""
+  source:
+    description: "'file' (default) or 'linear' (needs LINEAR_API_KEY in the step env)."
+    required: false
+    default: "file"
+  linear-team:
+    description: "Linear team key to keep (source: linear)."
+    required: false
+    default: ""
+  snapshots:
+    description: "Snapshot folder, committed to the repo."
+    required: false
+    default: "snapshots"
+  out-dir:
+    description: "Where to write the timeline site, card, badge, Markdown and JSON."
+    required: false
+    default: "roadmap-report"
+  name:
+    description: "Roadmap name shown in the reports."
+    required: false
+    default: "Roadmap"
+  zombie-days:
+    description: "Open items untouched this many days are zombies."
+    required: false
+    default: "45"
+  fail-under:
+    description: "Fail if stability is below N (0-100). Empty disables."
+    required: false
+    default: ""
+  max-thrash:
+    description: "Fail if any quarter's plan changed more than N times. Empty disables."
+    required: false
+    default: ""
+  python-version:
+    description: "Python version used to run roadmap-timemachine."
+    required: false
+    default: "3.12"
+
+outputs:
+  stability:
+    description: "Roadmap stability score (0-100)."
+    value: ${{ steps.report.outputs.stability }}
+  finding:
+    description: "The headline finding, e.g. 'Our Q4 roadmap changed 35 times'."
+    value: ${{ steps.report.outputs.finding }}
+
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install roadmap-timemachine (from this action's checkout)
+      shell: bash
+      run: python -m pip install --disable-pip-version-check --quiet "$GITHUB_ACTION_PATH"
+
+    - name: Snapshot
+      if: contains(inputs.mode, 'snapshot')
+      shell: bash
+      env:
+        INPUT_EXPORT: ${{ inputs.export }}
+        INPUT_SOURCE: ${{ inputs.source }}
+        INPUT_TEAM: ${{ inputs.linear-team }}
+        INPUT_SNAPSHOTS: ${{ inputs.snapshots }}
+      run: |
+        set -euo pipefail
+        args=(snapshot --snapshots "$INPUT_SNAPSHOTS" --skip-unchanged)
+        if [ "$INPUT_SOURCE" = "linear" ]; then
+          args+=(--from linear)
+          if [ -n "$INPUT_TEAM" ]; then args+=(--team "$INPUT_TEAM"); fi
+        else
+          args+=("$INPUT_EXPORT")
+        fi
+        roadmap-timemachine "${args[@]}"
+
+    - name: Report
+      id: report
+      if: contains(inputs.mode, 'report')
+      shell: bash
+      env:
+        INPUT_SNAPSHOTS: ${{ inputs.snapshots }}
+        INPUT_OUT_DIR: ${{ inputs.out-dir }}
+        INPUT_NAME: ${{ inputs.name }}
+        INPUT_ZOMBIE_DAYS: ${{ inputs.zombie-days }}
+        INPUT_FAIL_UNDER: ${{ inputs.fail-under }}
+        INPUT_MAX_THRASH: ${{ inputs.max-thrash }}
+      run: |
+        set -euo pipefail
+        args=(report "$INPUT_SNAPSHOTS" --name "$INPUT_NAME" --out-dir "$INPUT_OUT_DIR"
+              --zombie-days "$INPUT_ZOMBIE_DAYS" --summary "$GITHUB_STEP_SUMMARY" -q)
+        if [ -n "$INPUT_FAIL_UNDER" ]; then args+=(--fail-under "$INPUT_FAIL_UNDER"); fi
+        if [ -n "$INPUT_MAX_THRASH" ]; then args+=(--max-thrash "$INPUT_MAX_THRASH"); fi
+        set +e
+        roadmap-timemachine "${args[@]}"
+        rc=$?
+        set -e
+        python - <<'PY' >> "$GITHUB_OUTPUT"
+        import json, os, pathlib
+        p = pathlib.Path(os.environ["INPUT_OUT_DIR"], "roadmap.json")
+        d = json.loads(p.read_text()) if p.exists() else {}
+        print(f"stability={d.get('metrics', {}).get('stability', '')}")
+        print(f"finding={d.get('finding', '')}")
+        PY
+        exit $rc
