@@ -47,6 +47,7 @@ from .common import (
     verdict,
 )
 from .marey import BOARD_PALETTE, Layout, aria_label, chart
+from .presentation import enhance_report
 
 CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:"
 MAX_LOG_SNAPSHOTS = 400
@@ -494,6 +495,7 @@ from the network.</p>
 """
 
 
+@enhance_report
 def render_html(report: Report, site: bool = False) -> str:
     m = report.metrics
     title = finding(report)
@@ -585,6 +587,7 @@ def _board_at(report: Report, index: int) -> str:
             "<tbody>" + "".join(rows) + "</tbody></table></div>")
 
 
+@enhance_report
 def render_snapshot_page(report: Report, index: int) -> str:
     """``at/<date>.html``: the roadmap as it was on one snapshot date."""
     snap = report.snapshots[index]

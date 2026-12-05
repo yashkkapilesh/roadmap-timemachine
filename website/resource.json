@@ -1,0 +1,17 @@
+{
+  "id": "roadmap-timemachine",
+  "title": "Roadmap Time Machine",
+  "category": "planning-launch-operations",
+  "summary": "See how much the plan actually changed.",
+  "useCase": "Compare dated roadmap exports or snapshots to find additions, removals, reordering, delays, untouched items and plan churn over time.",
+  "output": "A Marey timeline, change history, quarterly churn, zombie items, HTML/JSON/Markdown reports and SVG share card.",
+  "platform": "Python CLI",
+  "type": "tool",
+  "rank": -68,
+  "helpers": [],
+  "image": "assets/tools/roadmap-timemachine-900.webp",
+  "imageAlt": "Conceptual editorial cover for Roadmap Time Machine.",
+  "repository": "https://github.com/yashkkapilesh/roadmap-timemachine",
+  "download": "downloads/tools/roadmap-timemachine-source.zip",
+  "page": "resources/roadmap-timemachine.html"
+}
